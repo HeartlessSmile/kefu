@@ -1,0 +1,7 @@
+node_modules
+.umi
+dist
+.cache
+.mfsu
+.env.local
+
