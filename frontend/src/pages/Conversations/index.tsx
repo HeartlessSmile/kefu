@@ -54,14 +54,19 @@ export default function ConversationsPage() {
         <Card
           title="历史会话"
           extra={
-            <Button
-              onClick={() => {
-                localStorage.removeItem("token");
-                history.push("/login");
-              }}
-            >
-              退出登录
-            </Button>
+            <Space>
+              <Button type="link" onClick={() => history.push("/faqs")}>
+                FAQ 管理
+              </Button>
+              <Button
+                onClick={() => {
+                  localStorage.removeItem("token");
+                  history.push("/login");
+                }}
+              >
+                退出登录
+              </Button>
+            </Space>
           }
         >
           <List

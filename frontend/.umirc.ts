@@ -11,6 +11,7 @@ export default defineConfig({
     { path: "/register", component: "@/pages/Register" },
     { path: "/", redirect: "/conversations" },
     { path: "/conversations", component: "@/pages/Conversations" },
+    { path: "/faqs", component: "@/pages/Faqs" },
     { path: "/chat/:id", component: "@/pages/Chat" },
   ],
   proxy: {

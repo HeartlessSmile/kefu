@@ -1,5 +1,6 @@
 import { DataSource } from "typeorm";
 import { Conversation } from "./entities/conversation.entity";
+import { Faq } from "./entities/faq.entity";
 import { Message } from "./entities/message.entity";
 import { User } from "./entities/user.entity";
 
@@ -25,7 +26,7 @@ export async function initDataSource() {
   dataSource = new DataSource({
     type: "postgres",
     url,
-    entities: [User, Conversation, Message],
+    entities: [User, Conversation, Message, Faq],
     synchronize: true,
   });
 

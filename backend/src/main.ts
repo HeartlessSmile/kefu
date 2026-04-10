@@ -4,6 +4,7 @@ import cors from "cors";
 import express from "express";
 import { authRouter } from "./routes/auth.routes";
 import { conversationsRouter } from "./routes/conversations.routes";
+import { faqsRouter } from "./routes/faqs.routes";
 import { initDataSource } from "./persistence/data-source";
 import { errorMiddleware } from "./common/error-middleware";
 
@@ -27,6 +28,7 @@ async function bootstrap() {
 
   app.use("/auth", authRouter);
   app.use("/conversations", conversationsRouter);
+  app.use("/faqs", faqsRouter);
   app.use(errorMiddleware);
 
   app.listen(port, () => {

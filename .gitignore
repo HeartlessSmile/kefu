@@ -6,3 +6,5 @@ frontend/dist
 .cache
 .mfsu
 .env.local
+.DS_Store
+.umi-production
