@@ -35,6 +35,14 @@ export class Message {
   @Column({ type: "uuid", nullable: true })
   faqId!: string | null;
 
+  /** FAQ 综合置信度 0–1（迭代1 阈值分层可观测） */
+  @Column({ type: "double precision", nullable: true })
+  faqScore!: number | null;
+
+  /** 路由决策：faq_direct / faq_llm_rewrite / llm_fallback / rag_pending */
+  @Column({ type: "text", nullable: true })
+  routeDecision!: string | null;
+
   @CreateDateColumn({ type: "timestamptz" })
   createdAt!: Date;
 }

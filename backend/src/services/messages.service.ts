@@ -48,18 +48,35 @@ export class MessagesService {
       content: string;
     }>;
 
-    // Iteration0：先走 FAQ 高召回命中（关键词），未命中再走 LLM（后续迭代再接 RAG）
-    const faqMatch = await this.faq.match(trimmed);
-    const routeSource = faqMatch ? "faq" : "llm";
-    const replyText = faqMatch ? faqMatch.faq.answer : await this.llm.generateReply(history);
+    // 迭代1：FAQ 多路召回 + 阈值分层（直出 / LLM 改写 / 回落 LLM；低分 RAG 在后续迭代接入）
+    const route = await this.faq.routeQuery(trimmed);
+
+    let replyText: string;
+    let routeSource: "faq" | "llm";
+    if (route.routeDecision === "faq_direct" && route.faq) {
+      replyText = route.faq.answer;
+      routeSource = "faq";
+    } else if (route.routeDecision === "faq_llm_rewrite" && route.faq) {
+      replyText = await this.llm.rewriteFaqAnswer(trimmed, route.faq.answer, history);
+      routeSource = "faq";
+    } else {
+      replyText = await this.llm.generateReply(history);
+      routeSource = "llm";
+    }
+
+    const faqId = route.faq?.id ?? null;
 
     console.info("[chat.route]", {
       userId,
       conversationId,
       source: routeSource,
-      faqId: faqMatch?.faq.id ?? null,
-      faqScore: faqMatch?.score ?? null,
+      routeDecision: route.routeDecision,
+      faqId,
+      faqScore: route.score,
+      faqKeywordScore: route.scores.keyword,
+      faqTextSim: route.scores.textSim,
     });
+
     const assistantMsg = await this.msgRepo.save(
       this.msgRepo.create({
         userId,
@@ -67,7 +84,9 @@ export class MessagesService {
         role: "assistant",
         content: replyText,
         source: routeSource,
-        faqId: faqMatch?.faq.id ?? null,
+        faqId,
+        faqScore: route.score,
+        routeDecision: route.routeDecision,
       }),
     );
 

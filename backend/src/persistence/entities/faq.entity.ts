@@ -15,6 +15,10 @@ export class Faq {
   @Column({ type: "text", array: true, default: () => "ARRAY[]::text[]" })
   keywords!: string[];
 
+  /** 与关键词同级的别名词条（按 FAQ 维护） */
+  @Column({ type: "text", array: true, default: () => "ARRAY[]::text[]" })
+  aliases!: string[];
+
   @Column({ type: "boolean", default: true })
   enabled!: boolean;
 
