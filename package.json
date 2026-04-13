@@ -8,7 +8,9 @@
   "scripts": {
     "dev": "npm run dev -w backend & npm run dev -w frontend",
     "dev:backend": "npm run dev -w backend",
-    "dev:frontend": "npm run dev -w frontend"
+    "dev:frontend": "npm run dev -w frontend",
+    "index:knowledge": "npm run index:knowledge -w backend",
+    "index:knowledge:full": "npm run index:knowledge:full -w backend"
   },
   "dependencies": {
     "typeorm": "^0.3.28"

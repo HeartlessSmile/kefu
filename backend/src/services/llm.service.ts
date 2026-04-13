@@ -58,4 +58,35 @@ export class LlmService {
     const res = await this.getLlm().invoke(messages);
     return res.content?.toString?.() ?? String(res.content);
   }
+
+  /** 迭代2：仅依据检索片段作答，证据不足时明确说明 */
+  async generateRagReply(
+    userQuestion: string,
+    history: SimpleMsg[],
+    evidence: Array<{ title: string; sourcePath: string; content: string }>,
+  ): Promise<string> {
+    const condensed = history
+      .slice(-8)
+      .map((m) => `${m.role === "user" ? "用户" : "客服"}：${m.content}`)
+      .join("\n");
+
+    const evidenceBlock = evidence
+      .map(
+        (e, i) =>
+          `【片段${i + 1}】${e.title}（来源：${e.sourcePath}）\n${e.content}`,
+      )
+      .join("\n\n---\n\n");
+
+    const messages: BaseMessage[] = [
+      new SystemMessage(
+        "你是企业客服助手。你只能根据下方「知识片段」回答用户问题，不得编造片段中不存在的事实、数字或承诺。若片段不足以完整回答，请用一两句话说明「根据现有知识库未找到足够信息」，并可建议用户联系人工或补充问题。回答使用简洁中文。",
+      ),
+      new HumanMessage(
+        `对话上下文（节选）：\n${condensed || "（无）"}\n\n用户当前问题：${userQuestion}\n\n知识片段：\n${evidenceBlock || "（无可用片段）"}\n\n请直接输出要发送给用户的回复：`,
+      ),
+    ];
+
+    const res = await this.getLlm().invoke(messages);
+    return res.content?.toString?.() ?? String(res.content);
+  }
 }

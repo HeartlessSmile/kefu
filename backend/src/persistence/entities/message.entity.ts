@@ -39,9 +39,13 @@ export class Message {
   @Column({ type: "double precision", nullable: true })
   faqScore!: number | null;
 
-  /** 路由决策：faq_direct / faq_llm_rewrite / llm_fallback / rag_pending */
+  /** 路由决策：faq_direct / faq_llm_rewrite / rag / llm_fallback … */
   @Column({ type: "text", nullable: true })
   routeDecision!: string | null;
+
+  /** RAG 证据溯源 JSON：chunks 列表、距离等 */
+  @Column({ type: "text", nullable: true })
+  ragRefs!: string | null;
 
   @CreateDateColumn({ type: "timestamptz" })
   createdAt!: Date;

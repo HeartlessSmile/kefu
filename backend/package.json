@@ -5,17 +5,21 @@
   "scripts": {
     "dev": "NODE_OPTIONS=--no-deprecation node --watch --enable-source-maps -r ts-node/register -r tsconfig-paths/register src/main.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js"
+    "start": "node dist/main.js",
+    "index:knowledge": "node -r ts-node/register -r tsconfig-paths/register src/scripts/index-knowledge.ts",
+    "index:knowledge:full": "node -r ts-node/register -r tsconfig-paths/register src/scripts/index-knowledge.ts --full"
   },
   "dependencies": {
     "@langchain/core": "^0.3.32",
     "@langchain/openai": "^0.4.6",
+    "@langchain/textsplitters": "^0.1.0",
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.13.1",
+    "pgvector": "^0.2.1",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^0.3.20",
     "zod": "^3.24.1"
@@ -31,4 +35,3 @@
     "typescript": "^5.6.3"
   }
 }
-
